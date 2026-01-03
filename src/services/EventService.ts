@@ -1,5 +1,5 @@
 import Book from "../models/Event";
-import * as repo from "../repository/EventRepository";
+import * as repo from "../repository/EventRepositoryDb";
 
 export function getBooksByCategory(category: string): Promise<Book[]> {
     return repo.getBooksByCategory(category);
