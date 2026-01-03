@@ -1,5 +1,5 @@
 import express, {Request, Response} from 'express'
-import {getBookById, getBooksByCategory, getAllBooks, addBook} from './repository/EventRepository'
+import {getBookById, getBooksByCategory, getAllBooks, addBook} from './repository/EventRepositoryDb'
 import Book from './models/Event'
 import { get } from 'node:http'
 

@@ -1,6 +1,6 @@
 -- Create books table
 CREATE TABLE IF NOT EXISTS books (
-    id SERIAL PRIMARY KEY,
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     category VARCHAR(100) NOT NULL,
     title VARCHAR(255) NOT NULL,
     description TEXT,
