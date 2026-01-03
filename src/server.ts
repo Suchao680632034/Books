@@ -1,6 +1,7 @@
 import express, {Request, Response} from 'express'
 import {getBookById, getBooksByCategory, getAllBooks, addBook} from './services/EventService'
 import Book from './models/Event'
+import { get } from 'node:http'
 
 const app = express()
 const port = 3000
@@ -34,10 +35,13 @@ app.get('/test', (req, res) => {
 app.get("/books", (req, res) => {
     if (req.query.category) {
         const category = req.query.category;
-        const filteredBooks = getBooksByCategory(category as string);
+        getBooksByCategory(category as string).then((filteredBooks: Book[]) => {
         res.json(filteredBooks);
+        });
     } else {
-        res.json(getAllBooks());
+        getAllBooks().then((books: Book[]) => {
+        res.send(books);
+        });
     }
 });
 
@@ -50,12 +54,13 @@ app.post("/books", (req, res) => {
 
 app.get("/books/:id", (req, res) => {
     const id = parseInt(req.params.id);
-    const book = getBookById(id);
-    if (book) {
-        res.json(book);
-    } else {
-        res.status(404).send("Book not found");
-    }
+    getBookById(id).then((book: Book | undefined) => {
+        if (book) {
+            res.json(book);
+        } else {
+            res.status(404).send({message: "Book not found"});
+        }
+    });
 });
 
 

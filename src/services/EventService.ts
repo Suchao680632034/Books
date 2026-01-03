@@ -70,21 +70,21 @@ const books: Book[] = [
     },
 ];
 
-export function getBooksByCategory(category: string): Book[] {
+export function getBooksByCategory(category: string): Promise<Book[]> {
     const filteredBooks = books.filter((book) => book.category === category);
-    return filteredBooks;
+    return Promise.resolve(filteredBooks);
 }
-export function getAllBooks(): Book[] {
-    return books;
+export function getAllBooks(): Promise<Book[]> {
+    return Promise.resolve(books);
 }
-export function addBook(newBook: Book): Book {
+export function addBook(newBook: Book): Promise<Book> {
     newBook.id = books.length + 1;
     books.push(newBook);
-    return newBook;
+    return Promise.resolve(newBook);
 }
 
-export function getBookById(id: number): Book | undefined {
-    return books.find((book) => book.id === id);
+export function getBookById(id: number): Promise<Book | undefined> {
+    return Promise.resolve(books.find((book) => book.id === id));
 }
 
 
