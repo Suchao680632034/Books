@@ -1,6 +1,6 @@
 import express, {Request, Response} from 'express'
-import {getBookById, getBooksByCategory, getAllBooks, addBook} from './repository/EventRepositoryDb'
-import Book from './models/Event'
+import {getBookById, getBooksByCategory, getAllBooks, addBook} from './repository/BookRepositoryDb'
+import Book from './models/Book'
 import { get } from 'node:http'
 
 const app = express()
@@ -32,6 +32,20 @@ app.get('/test', (req, res) => {
 })
 
 
+
+app.get("/books/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    getBookById(id).then((book: Book | undefined) => {
+        if (book) {
+            res.json(book);
+        } else {
+            res.status(404).send({message: "Book not found"});
+        }
+    });
+});
+
+
+
 app.get("/books", (req, res) => {
     if (req.query.category) {
         const category = req.query.category;
@@ -50,20 +64,6 @@ app.post("/books", (req, res) => {
     addBook(newBook);
     res.json(newBook);
 });
-
-
-app.get("/books/:id", (req, res) => {
-    const id = parseInt(req.params.id);
-    getBookById(id).then((book: Book | undefined) => {
-        if (book) {
-            res.json(book);
-        } else {
-            res.status(404).send({message: "Book not found"});
-        }
-    });
-});
-
-
 
 
 

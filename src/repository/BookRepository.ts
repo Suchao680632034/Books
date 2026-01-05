@@ -1,4 +1,4 @@
-// import Book from "../models/Event";
+// import type { BookModel as Book } from '../generated/prisma/models/Book';
 
 // const books: Book[] = [
 //     {
@@ -7,7 +7,7 @@
 //         title: "The Great Gatsby",
 //         description: "A classic American novel set in the Jazz Age",
 //         author: "F. Scott Fitzgerald",
-//         published_date: "1925-04-10",
+//         published_date: new Date("1925-04-10")  ,
 //         publisher: "Charles Scribner's Sons",
 //         pages: 180,
 //         isbn: "978-0-7432-7356-5",
@@ -18,7 +18,7 @@
 //         title: "1984",
 //         description: "A dystopian novel about totalitarian surveillance",
 //         author: "George Orwell",
-//         published_date: "1949-06-08",
+//         published_date: new Date("1949-06-08"),
 //         publisher: "Secker & Warburg",
 //         pages: 328,
 //         isbn: "978-0-452-28423-4",
@@ -29,7 +29,7 @@
 //         title: "Harry Potter and the Philosopher's Stone",
 //         description: "A young wizard's journey to Hogwarts",
 //         author: "J.K. Rowling",
-//         published_date: "1997-06-26",
+//         published_date: new Date("1997-06-26"),
 //         publisher: "Bloomsbury",
 //         pages: 223,
 //         isbn: "978-0-7475-3269-9",
@@ -40,7 +40,7 @@
 //         title: "The Da Vinci Code",
 //         description: "A mystery thriller involving art and religion",
 //         author: "Dan Brown",
-//         published_date: "2003-03-18",
+//         published_date: new Date("2003-03-18"),
 //         publisher: "Doubleday",
 //         pages: 454,
 //         isbn: "978-0-385-50420-1",
@@ -51,7 +51,7 @@
 //         title: "Pride and Prejudice",
 //         description: "A romantic novel about manners and marriage",
 //         author: "Jane Austen",
-//         published_date: "1813-01-28",
+//         published_date: new Date("1813-01-28"),
 //         publisher: "T. Egerton",
 //         pages: 432,
 //         isbn: "978-0-14-143951-8",
@@ -62,7 +62,7 @@
 //         title: "Sapiens: A Brief History of Humankind",
 //         description: "An exploration of human history and evolution",
 //         author: "Yuval Noah Harari",
-//         published_date: "2011-09-04",
+//         published_date: new Date("2011-09-04"),
 //         publisher: "Harper",
 //         pages: 443,
 //         isbn: "978-0-06-231609-7",
