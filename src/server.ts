@@ -1,7 +1,6 @@
 import express, {Request, Response} from 'express'
-import {getBookById, getBooksByCategory, getAllBooks, addBook} from './repository/BookRepositoryDb'
-import Book from './models/Book'
-import { get } from 'node:http'
+import * as BooksService from './services/BooksService'
+import type { BookModel as Book } from './generated/prisma/models/Book'
 
 const app = express()
 const port = 3000
@@ -11,65 +10,45 @@ app.get('/', (req: Request, res: Response) => {
     res.send('Hello World!')
 })
 
-app.listen(port, () => {
-    console.log(`App listening at http://localhost:${port}`)
-})
-app.get('/test', (req: Request, res: Response) => {
-    const id = req.query.id;
-    const output = `id: ${id}`;
-    res.send(output);
-})
-
-
-
-app.get('/test', (req, res) => {
-    let returnObj = {
-        name: 'test',
-        age: 20,
-        address: 'Thai'
-    }
-    res.send(returnObj);
-})
-
-
-
-app.get("/books/:id", (req, res) => {
-    const id = parseInt(req.params.id);
-    getBookById(id).then((book: Book | undefined) => {
+app.get("/books/:id", async (req, res) => {
+    try {
+        const id = parseInt(req.params.id);
+        const book = await BooksService.getBookById(id);
         if (book) {
             res.json(book);
         } else {
             res.status(404).send({message: "Book not found"});
         }
-    });
-});
-
-
-
-app.get("/books", (req, res) => {
-    if (req.query.category) {
-        const category = req.query.category;
-        getBooksByCategory(category as string).then((filteredBooks: Book[]) => {
-        res.json(filteredBooks);
-        });
-    } else {
-        getAllBooks().then((books: Book[]) => {
-        res.send(books);
-        });
+    } catch (error) {
+        res.status(500).json({error: 'Failed to fetch book'});
     }
 });
 
-app.post("/books", (req, res) => {
-    const newBook: Book = req.body;
-    addBook(newBook);
-    res.json(newBook);
+app.get("/books", async (req, res) => {
+    try {
+        if (req.query.category) {
+            const category = req.query.category as string;
+            const filteredBooks = await BooksService.getBooksByCategory(category);
+            res.json(filteredBooks);
+        } else {
+            const books = await BooksService.getAllBooks();
+            res.send(books);
+        }
+    } catch (error) {
+        res.status(500).json({error: 'Failed to fetch books'});
+    }
 });
 
+app.post("/books", async (req, res) => {
+    try {
+        const newBook: Book = req.body;
+        const savedBook = await BooksService.addBook(newBook);
+        res.json(savedBook);
+    } catch (error) {
+        res.status(500).json({error: 'Failed to add book'});
+    }
+});
 
-
-
-
-
-
-
-
+app.listen(port, () => {
+    console.log(`App listening at http://localhost:${port}`)
+})

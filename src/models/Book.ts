@@ -3,10 +3,9 @@ export default interface Book {
     category: string;
     title: string;
     description: string;
-    author: string;
+    bookAuthors: string;
     published_date: Date;
-    publisher: string;
+    publisherID: number;
     pages: number;
     isbn: string;
-  
 }
